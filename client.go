@@ -129,7 +129,7 @@ func NewClient(config Config) (*Client, error) {
 	}, nil
 }
 
-// EventsAggregateResponse is the response from GET /api/v1/events/aggregate (chart, counts, or list format)
+// EventsAggregateResponse is the response from GET /api/v1/events/aggregate (time-series, grouped-counts, or list format)
 type EventsAggregateResponse struct {
 	Data interface{}            `json:"data"`
 	Meta map[string]interface{} `json:"meta,omitempty"`
@@ -149,28 +149,28 @@ func (c *Client) EventsAggregate(ctx context.Context, queryString string) (*Even
 	return &result, nil
 }
 
-// EventsChart calls GET /api/v1/events/chart (time-series)
-func (c *Client) EventsChart(ctx context.Context, queryString string) (*EventsAggregateResponse, error) {
-	path := c.baseURL + apiPathPrefix + "/events/chart"
+// EventsTimeSeries calls GET /api/v1/events/time-series (time-series)
+func (c *Client) EventsTimeSeries(ctx context.Context, queryString string) (*EventsAggregateResponse, error) {
+	path := c.baseURL + apiPathPrefix + "/events/time-series"
 	if queryString != "" {
 		path += "?" + queryString
 	}
 	var result EventsAggregateResponse
-	err := c.do(ctx, http.MethodGet, path, nil, []int{http.StatusOK}, &result, "failed to get events chart")
+	err := c.do(ctx, http.MethodGet, path, nil, []int{http.StatusOK}, &result, "failed to get events time-series")
 	if err != nil {
 		return nil, err
 	}
 	return &result, nil
 }
 
-// EventsCounts calls GET /api/v1/events/counts (grouped counts)
-func (c *Client) EventsCounts(ctx context.Context, queryString string) (*EventsAggregateResponse, error) {
-	path := c.baseURL + apiPathPrefix + "/events/counts"
+// EventsGroupedCounts calls GET /api/v1/events/grouped-counts (grouped counts)
+func (c *Client) EventsGroupedCounts(ctx context.Context, queryString string) (*EventsAggregateResponse, error) {
+	path := c.baseURL + apiPathPrefix + "/events/grouped-counts"
 	if queryString != "" {
 		path += "?" + queryString
 	}
 	var result EventsAggregateResponse
-	err := c.do(ctx, http.MethodGet, path, nil, []int{http.StatusOK}, &result, "failed to get events counts")
+	err := c.do(ctx, http.MethodGet, path, nil, []int{http.StatusOK}, &result, "failed to get events grouped-counts")
 	if err != nil {
 		return nil, err
 	}
